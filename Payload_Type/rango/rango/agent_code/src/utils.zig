@@ -547,7 +547,7 @@ pub const PersistUtils = if (build_options.persistence) struct {
     pub fn updateCronEntry(old_path: []const u8, new_path: []const u8, allocator: std.mem.Allocator, io: Io) !void {
         try PersistUtils.removeCronEntry(old_path, allocator, io);
         try PersistUtils.installCron(new_path, allocator, io);
-        }
+    }
 } else struct {
     pub fn installCron(_: []const u8, _: std.mem.Allocator, _: Io) !void {
         return error.PersistenceDisabled;
@@ -561,5 +561,4 @@ pub const PersistUtils = if (build_options.persistence) struct {
     pub fn updateCronEntry(_: []const u8, _: []const u8, _: std.mem.Allocator, _: Io) !void {
         return error.PersistenceDisabled;
     }
-
 };
